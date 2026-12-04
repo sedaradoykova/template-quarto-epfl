@@ -1,0 +1,57 @@
+<div id="section-tracker"></div>
+
+<script>
+  function updateSectionTracker(event) {
+    let indexh = event.indexh !== undefined ? event.indexh : Reveal.getIndices().h;
+    
+    let slide = event.currentSlide;
+    let tracker = document.getElementById('section-tracker');
+    
+    // Hide the tracker if the current slide is a Level 1 slide 
+    // OR if it's the main presentation title slide
+    if (slide.classList.contains('level1') || slide.id === 'title-slide') {
+      tracker.innerText = '';
+      return;
+    }
+
+    // Grab the parent chapter corresponding to the current section
+    let currentChapter = document.querySelectorAll('.reveal .slides > section')[indexh];
+
+    if (currentChapter) {
+      // 1. Hide the tracker if ANY slide in this chapter has the 'appendix' class
+      if (currentChapter.querySelector('.appendix')) {
+        tracker.innerText = '';
+        return;
+      }
+
+      // Check for a custom override element on the CURRENT slide
+      let customOverride = slide.querySelector('.section-tracker-text');
+      
+      if (customOverride) {
+        // Priority 1: Custom defined string
+        tracker.innerText = '• ' + customOverride.textContent.trim();
+      } else {
+        // Priority 2: Fallback to the parent h1 title
+        let h1 = currentChapter.querySelector('h1');
+        if (h1) {
+          tracker.innerText = '• ' + h1.textContent.trim();
+        } else {
+          tracker.innerText = '';
+        }
+      }
+    }
+  }
+
+  // Hook into Reveal.js native functionality
+  Reveal.on('ready', updateSectionTracker);
+  Reveal.on('slidechanged', updateSectionTracker);
+
+  Reveal.on('slidechanged', ({ currentSlide }) => {
+    const isFit = currentSlide.querySelector('.fit-height, .fit-width');
+    const hide  = isFit ? 'hidden' : '';
+    document.querySelector('.progress').style.visibility        = hide;
+    document.querySelector('.slide-number').style.visibility    = hide;
+    const tracker = document.getElementById('section-tracker');
+    if (tracker) tracker.style.visibility = hide;
+  });
+</script>

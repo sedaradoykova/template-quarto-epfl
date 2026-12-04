@@ -1,0 +1,248 @@
+/*-- scss:defaults --*/
+
+// 1. THEME FONTS
+$font-family-sans-serif: 'Arial', sans-serif !default;
+$presentation-heading-font: 'Arial', sans-serif !default;
+$presentation-font-size-root: 26px !default;
+
+// 2. THEME COLORS
+$body-bg: #FFFFFF !default;                    // Slide background ($lt1)
+$body-color: #413C3A !default;                 // Main text color ($dk1)
+$presentation-heading-color: #413C3A !default; // Slide titles
+$link-color: #ED6E9C !default;                 // Hyperlink color ($hlink)
+
+// custom palette variables
+$epfl-red: #FF0000;
+$epfl-grey: #CAC7C7;
+$accent1: #00A79F;
+$accent2: #24737F;
+$accent3: #512880;
+$accent4: #4F8FCC;
+$accent5: #D0661C;
+$accent6: #B51F1F;
+
+// 3. SIZING & ALIGNMENT
+$presentation-heading-text-transform: none !default; // Keep PPT casing
+$presentation-h2-font-size: 1.25em !default;
+$presentation-h3-font-size: 1.05em !default;
+$presentation-block-margin: 8px !default;
+
+// Custom mouse selection highlight
+$selection-bg: $accent1 !default;
+$selection-color: $body-bg !default;
+
+/*-- scss:rules --*/
+
+// compact body and text
+.reveal p { margin: 0 0 0.5em; line-height: 1.75; }
+
+.reveal ul, .reveal ol { margin: 0 0 0.5em 0.5em; padding-left: 1em; line-height: 1.5; }
+.reveal li { margin-bottom: 0.25em; }
+.reveal ul ul, .reveal ol ol { margin: 0.15em 0; font-size: 0.92em; }
+
+// smaller caption sizes 
+.reveal figcaption, .reveal .caption { font-size: 0.68em; color: #6B7280; font-style: italic; }
+.reveal .footnotes, .reveal .aside { font-size: 0.65em; border-top: 1px solid $epfl-grey; padding-top: 0.3em; }
+
+// compact code blocks 
+.reveal pre { padding: 0.6em 0.8em; margin: 0.4em 0 0.6em; font-size: 0.78em; }
+
+// compact tables 
+.reveal table { font-size: 0.82em; }
+.reveal table th, .reveal table td { padding: 0.3em 0.6em; }
+
+
+// Custom List Bullet Colors
+.list-accent1 li::marker { color: $accent1; }
+.list-accent2 li::marker { color: $accent2; }
+.list-accent3 li::marker { color: $accent3; }
+.list-accent4 li::marker { color: $accent4; }
+.list-accent5 li::marker { color: $accent5; }
+.list-accent6 li::marker { color: $accent6; }
+.list-red li::marker { color: $epfl-red; } 
+
+// Custom Text Colors
+.text-accent1 { color: $accent1; }
+.text-accent2 { color: $accent2; }
+.text-accent3 { color: $accent3; }
+.text-accent4 { color: $accent4; }
+.text-accent5 { color: $accent5; }
+.text-accent6 { color: $accent6; }
+.text-red { color: $epfl-red; }
+
+// 4. TITLE SLIDE CUSTOMIZATION
+#title-slide {
+  text-align: left; // Left-aligning often looks much more modern than default center
+  
+  h1.title {
+    color: $accent6; // Give the main title one of your strong accent colors (e.g., purple)
+    font-weight: 800; // Extra bold
+    font-size: 2em;   // Make it massive
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  
+  .subtitle {
+    color: $body-color;
+    font-size: 1.5em;
+    font-weight: 300;
+    border-left: 4px solid $accent1; // A sleek colored bar next to the subtitle
+    padding-left: 15px;
+    margin-bottom: 50px;
+  }
+
+  .quarto-title-authors {
+    margin-top: 50px;
+    font-weight: bold;
+  }
+
+  p.date {
+    color: $body-color;
+    font-size: 0.9em;
+    margin-top: 100px;
+  }
+}
+
+// 5. SLIDE HEADER STYLING
+.reveal h2 {
+  border-bottom: 2px solid $epfl-grey; // colored underline for headers
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+}
+
+.reveal .slide.red-heading h1 {
+  color: $accent6 !important;
+}
+.reveal .slide.blue-heading h1 {
+  color: $accent2 !important;
+}
+
+// 6. GLOBAL LOGO PLACEMENT 
+// If you want a logo on every slide at a specific position (like bottom right)
+.reveal .slide-logo {
+  display: block;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 150px;
+  height: auto;
+  // background-image: url('figs/lab_logo.png');
+  // background-size: contain;
+}
+
+// 7. SECTION TRACKER STYLING
+#section-tracker {
+  position: absolute;
+  top: 15px;
+  right: 120px;
+  z-index: 1000;
+  font-size: 0.8em;
+  color: $epfl-red; 
+  font-weight: bold;
+  text-transform: uppercase;
+  pointer-events: none; 
+}
+
+.section-tracker-text {
+  display: none !important;
+}
+
+
+.reveal .slides section .fragment.blur {
+  filter: blur(5px);
+}
+
+.reveal .slides section .fragment.blur.visible {
+  filter: none
+}
+
+.reveal .slides section .blur-in {
+  filter: blur(5px);
+}
+
+
+/* Item that starts highlighted */
+.reveal .slides section .highlight-initial {
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+/* Fade initial when fragment becomes current */
+.reveal .slides section:has(.fragment.highlight-current.current-fragment) .highlight-initial {
+  opacity: 0.3;
+}
+
+/* Always faded items */
+.reveal .slides section .highlight-faded {
+  opacity: 0.3;
+}
+
+/* Fragment that transitions to highlighted */
+.reveal .slides section .fragment.highlight-current {
+  opacity: 0.3;
+  visibility: visible !important;
+}
+
+.reveal .slides section .fragment.highlight-current.current-fragment {
+  opacity: 1 !important;
+}
+
+/* When the show-all fragment is visible, bring everything to full opacity */
+.reveal .slides section:has(.fragment.show-all.visible) .highlight-current {
+  opacity: 1 !important;
+}
+
+// Full-bleed image helpers — strip all figure chrome and fill slide dimension
+.reveal .fit-height,
+.reveal .fit-width {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  figcaption, p { display: none !important; }
+}
+
+.reveal .fit-height img {
+  height: 100vh !important;
+  width: auto !important;
+  max-width: none !important;
+  object-fit: contain;
+  display: block;
+}
+
+.reveal .fit-width img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+  display: block;
+}
+
+// hide all slide chrome on fit-image slides
+.reveal .slides section.level2:has(.fit-height),
+.reveal .slides section.level2:has(.fit-width) {
+  padding: 0 !important;
+}
+
+.reveal .slides section.level2:has(.fit-height) h2,
+.reveal .slides section.level2:has(.fit-width) h2 {
+  display: none !important;
+}
+
+.reveal .slides section:has(.fit-height) ~ .progress,
+.reveal .slides section:has(.fit-width) ~ .progress { display: none; }
+
+
+.reveal input[type="checkbox"] {
+  zoom: 0.7;
+  vertical-align: middle;
+  margin-right: 0.3em;
+}
+
+// grow/shrink use transform, which needs a non-inline element
+.reveal .slides section .fragment.grow,
+.reveal .slides section .fragment.shrink {
+  display: inline-block;
+}

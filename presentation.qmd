@@ -1,0 +1,369 @@
+---
+title: "Presentation title"
+subtitle: "Subtitle / occasion"
+date: today
+date-format: "full"
+author: "Laboratory of Microbiome Immunity and Ecology"
+from: markdown+emoji
+format:
+  revealjs:
+    # embed-resources: true
+    theme:
+      - default
+      - custom.scss
+    # deactivate pointer if using embed = true
+    pointer:
+      - # key etc https://github.com/quarto-ext/pointer
+    include-after-body: tracker.html
+    output-file: presentation-slides.html
+    slide-number: true
+    show-slide-number: all
+    # show-slide-number: c c/t h/v h.v
+    scrollable: false
+    progress: true
+    history: false
+    chalkboard:
+      buttons: false
+      # src: drawings.json
+      # https://quarto.org/docs/presentations/revealjs/presenting.html#chalkboard-options
+    preview-links: auto
+    code-annotations: select
+    logo: figs/epfl-logo-new.svg
+    # footer: '[https://github.com/paoli-lab/<repo>](https://github.com/paoli-lab/<repo>)'
+    pdf-separate-fragments: true
+title-slide-attributes:
+  data-background-image: "figs/background/all_three.jpg"
+  data-background-opacity: "0.30"
+  data-background-size: "cover"
+filters: [filters/custom.lua]
+revealjs-plugins:
+  - pointer
+---
+
+
+# {{< fa solid square-check >}} Section header <br> with icon
+
+<!--
+Level-1 headers (#) are section slides.
+Their text is shown in the top-right section tracker (tracker.html) on every following slide.
+-->
+
+## {{< fa solid icons >}} Icon library {.smaller}
+
+Fontawesome icons via `{{{< fa solid name >}}}` / `{{{< fa brands name >}}}`
+
+::: columns
+
+::: {.column width="50%"}
+::: {.list-accent1}
+- {{< fa solid square-check >}} `solid square-check` — goals
+- {{< fa solid circle-question >}} `solid circle-question` — questions
+- {{< fa solid question >}} `solid question`
+- {{< fa solid circle-check >}} `solid circle-check` — done
+- {{< fa solid circle-xmark >}} `solid circle-xmark` — failed
+- {{< fa solid map-pin >}} `solid map-pin` — pointers
+- {{< fa solid magnifying-glass-chart >}} `solid magnifying-glass-chart`
+- {{< fa solid rotate >}} `solid rotate` — status update
+:::
+:::
+
+::: {.column width="50%"}
+::: {.list-accent2}
+- {{< fa solid gears >}} `solid gears` — processing
+- {{< fa solid box-open >}} `solid box-open`
+- {{< fa solid table >}} `solid table`
+- {{< fa solid toolbox >}} `solid toolbox`
+- {{< fa solid hexagon-nodes >}} `solid hexagon-nodes`
+- {{< fa solid chart-simple >}} `solid chart-simple`
+- {{< fa brands uncharted >}} `brands uncharted`
+- {{< fa brands github >}} `brands github`
+:::
+:::
+
+:::
+
+Emoji also work (`from: markdown+emoji`): :earth_africa: `:earth_africa:`
+
+
+## {{< fa solid palette >}} Colors \& lists {.smaller}
+
+::: columns
+
+::: {.column width="50%"}
+::: {.list-accent1}
+- `.list-accent1` bullets
+  - nested items are smaller
+:::
+::: {.list-accent3}
+- `.list-accent3` bullets
+:::
+::: {.list-accent5}
+- `.list-accent5` bullets
+:::
+::: {.list-red}
+- `.list-red` bullets
+:::
+
+- [ ] task lists render as checkboxes
+- [x] done item
+:::
+
+::: {.column width="50%"}
+[`.text-accent1` \#00A79F]{.text-accent1}
+
+[`.text-accent2` \#24737F]{.text-accent2}
+
+[`.text-accent3` \#512880]{.text-accent3}
+
+[`.text-accent4` \#4F8FCC]{.text-accent4}
+
+[`.text-accent5` \#D0661C]{.text-accent5}
+
+[`.text-accent6` \#B51F1F]{.text-accent6}
+
+[`.text-red` \#FF0000]{.text-red}
+:::
+
+:::
+
+::: {.footer}
+per-slide footer: use for references, e.g. [Author *et al.* 2026](https://quarto.org)
+:::
+
+
+# {{< fa solid chart-simple >}} Figures \& tables
+
+## Figure with caption {.smaller}
+
+![point = one sample; </br>color = environment (captions are small, grey and italic)](figs/background/ocean.jpg){.border fig-align="center" width="70%"}
+
+
+## Figure + text in columns {.smaller}
+
+::: columns
+
+::: {.column width="65%"}
+![](figs/background/soil.jpg){.border fig-align="center"}
+:::
+
+::: {.column width="5%"}
+<!-- Spacer column -->
+:::
+
+::: {.column width="30%"}
+::: {.list-accent1}
+- $\leftarrow$ describe the figure
+- **bold** the take-home
+- link to [the repo](https://github.com/paoli-lab)
+:::
+:::
+
+:::
+
+
+## {{< fa solid table >}} Table with caption {.smaller}
+
+| Value | Meaning |
+|---|---|
+| **λ = 1** | Trait evolves as expected under Brownian motion |
+| **λ = 0** | Trait is phylogenetically random |
+| **0 < λ < 1** | Partial phylogenetic signal |
+
+: Pagel's λ interpretation (table caption) {#tbl-example}
+
+As shown in @tbl-example, tables are compact (`.reveal table` in `custom.scss`).
+
+
+##
+
+![](figs/background/gut.jpg){.fit-height fig-align="center"}
+
+<!--
+.fit-height / .fit-width: full-bleed image, hides title, caption,
+progress bar, slide number and section tracker
+-->
+
+
+## {{< fa solid layer-group >}} Stacking figures {.smaller}
+
+::: {.r-stack}
+![](figs/background/ocean.jpg){.fragment .border width="900"}
+
+![](figs/background/soil.jpg){.fragment .border width="800"}
+
+![](figs/background/gut.jpg){.fragment .border width="700"}
+:::
+
+::: {.section-tracker-text}
+custom tracker text
+:::
+<!-- .section-tracker-text overrides the section tracker on this slide only -->
+
+
+## Stacking with fade in/out {.smaller}
+
+::: {.r-stack}
+![](figs/background/ocean.jpg){.fragment .fade-out fragment-index=1 .border width="900"}
+
+![](figs/background/soil.jpg){.fragment .fade-in-then-out fragment-index=1 .border width="900"}
+
+![](figs/background/gut.jpg){.fragment fragment-index=2 .border width="900"}
+:::
+
+
+# {{< fa solid wand-magic-sparkles >}} Animations
+
+## Fragments: fade in / out {.smaller}
+
+::: {.list-accent1}
+- always visible
+- [fade in]{.fragment .fade-in}
+- [fade out]{.fragment .fade-out}
+- [fade in, then out]{.fragment .fade-in-then-out}
+- [fade in, then semi-out]{.fragment .fade-in-then-semi-out}
+- [grow]{.fragment .grow} / [shrink]{.fragment .shrink}
+- [highlight in accent color]{.fragment .highlight-blue}
+- [unblur on reveal]{.fragment .blur}
+- [strike]{.fragment .strike}
+:::
+
+
+## Focus one item at a time {.smaller}
+
+<!-- classes defined in custom.scss -->
+
+::: {.highlight-initial}
+{{< fa solid circle-question >}} First question — highlighted until the next fragment
+:::
+
+::: {.fragment .highlight-current}
+{{< fa solid circle-question >}} Second question — bright only while current
+:::
+
+::: {.fragment .highlight-current}
+{{< fa solid circle-question >}} Third question — bright only while current
+:::
+
+::: {.highlight-faded}
+{{< fa solid circle-question >}} Out-of-scope question (always faded)
+:::
+
+::: {.fragment .show-all}
+**Bottom line:** the `.show-all` fragment brings everything back to full opacity.
+:::
+
+
+# {{< fa solid code >}} Code
+
+## Code line highlighting {.smaller}
+
+```{.python code-line-numbers="|1-2|4-5|7"}
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv("abundance.tsv", sep="\t")
+rel = df.div(df.sum(axis=1), axis=0)
+
+entropy = -(rel * np.log(rel.replace(0, np.nan))).sum(axis=1)
+```
+
+
+## Code annotations {.smaller}
+
+Click the numbers to highlight lines (`code-annotations: select`).
+
+```python
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv("abundance.tsv", sep="\t")         # <1>
+rel = df.div(df.sum(axis=1), axis=0)                # <2>
+entropy = -(rel * np.log(rel)).sum(axis=1)          # <3>
+```
+1. read the sample × DSF abundance table
+2. convert to relative abundance per sample
+3. generalism = Shannon entropy
+
+
+# {{< fa solid link >}} Links
+
+## {{< fa brands github >}} Link previews {.smaller}
+
+`preview-links: auto` opens links in an overlay iframe (sites must allow framing).
+
+{{< fa solid map-pin >}} Preview: [quarto.org/docs/presentations/revealjs](https://quarto.org/docs/presentations/revealjs/){preview-link="true"}
+
+{{< fa solid map-pin >}} Preview: [reveal.js fragments](https://revealjs.com/fragments/){preview-link="true"}
+
+{{< fa solid map-pin >}} New tab (no preview): [github.com/paoli-lab](https://github.com/paoli-lab){preview-link="false"}
+
+
+
+
+# Thank you! {.red-heading background-image="figs/background/all_three.jpg" background-opacity=0.30}
+
+<!-- closing slide: level-1 header so the section tracker stays hidden -->
+
+## {{< fa solid people-group >}} Acknowledgements {.smaller}
+
+::: columns
+
+::: {.column width="45%"}
+::: {.list-accent1}
+- **Lab**
+  - Name Surname
+  - Name Surname
+  - Name Surname
+:::
+:::
+
+::: {.column width="10%"}
+<!-- Spacer column -->
+:::
+
+::: {.column width="45%"}
+::: {.list-accent2}
+- **Collaborators**
+  - Name Surname (Institution)
+  - Name Surname (Institution)
+:::
+
+::: {.list-accent5}
+- **Funding**
+  - Grant / funding body
+:::
+:::
+
+:::
+
+</br>
+
+{{< fa solid envelope >}} first.last@epfl.ch &nbsp;&nbsp; {{< fa brands github >}} [github.com/paoli-lab](https://github.com/paoli-lab)
+
+::: {.section-tracker-text}
+acknowledgements
+:::
+
+
+# <br>SUPPLEMENTARY <br>SLIDES {.red-heading .appendix .r-fit-text background-image="figs/background/all_three.jpg" background-opacity=0.35}
+
+<!--
+.appendix: slides from here on are uncounted (filters/custom.lua) and hide the section tracker
+.red-heading / .blue-heading: colored section titles
+-->
+
+## Slide with background image {background-image="figs/background/ocean.jpg" background-opacity=0.25}
+
+Use `background-image`, `background-opacity`, `background-size` on any slide.
+
+## Workflow figure {.smaller}
+
+![](figs/background/all_three.jpg){width="1100" fig-align="center"}
+
+::: {.footer}
+MAGs = metagenome assembled genomes
+:::
+
+<!--
+render pdf: `decktape reveal presentation-slides.html presentation-slides.pdf`
+-->

@@ -1,0 +1,16 @@
+# rendered output
+presentation-slides.html
+presentation-slides_files/
+presentation-slides.pdf
+
+# quarto cache
+.quarto/
+/.luarc.json
+
+# chalkboard drawings (remove if you want to keep them)
+drawings.json
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
