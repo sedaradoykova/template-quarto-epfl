@@ -1,107 +1,56 @@
 # Presentation template
 
-Render to HTML:
+Quarto revealjs template. Requires [Quarto](https://quarto.org) (+ [decktape](https://github.com/astefanutti/decktape) for PDF).
+
+## New talk
 
 ```bash
-quarto render presentation.qmd
+git clone ~/Documents/EPFL/presentations/_template 270115_new_talk
+cd 270115_new_talk
+git remote rename origin template
+git remote set-url --push template no-push   # never push to the template by accident
 ```
 
-Export to PDF (from the rendered HTML):
+## Work
 
 ```bash
-decktape reveal presentation-slides.html presentation-slides.pdf
+quarto preview presentation.qmd                                  # live preview
+quarto render presentation.qmd                                   # → presentation-slides.html
+decktape reveal presentation-slides.html presentation-slides.pdf # → PDF
 ```
 
-
-
-## Keeping talks in sync with the template
-
-Shared files (the "template"): `custom.scss`, `tracker.html`, `filters/`, `_extensions/`.
-`presentation.qmd` is per-talk content — never sync it automatically.
-
-Rules of thumb:
-
-- put styling/behaviour changes in the shared files, not in `presentation.qmd`
-- talk-specific tweaks go in the slide itself or a separate `talk.scss` (listed after `custom.scss` under `theme:`), so syncing never overwrites them
-
-### Template → talk (pull updates into an existing talk)
-
-Repos created with "Use this template" have no shared history, so copy the shared files:
+Commit as you go:
 
 ```bash
-# once per talk repo
-git remote add template https://github.com/paoli-lab/<template-repo>.git
+git add -A && git commit -m "feat: add results slides"
+```
 
-# whenever you want the latest styling
+Tag the version you present:
+
+```bash
+git tag presented-2026-12-07
+```
+
+Optional backup: `git remote add origin <url> && git push -u origin main --tags`.
+
+## Talk-specific vs shared changes
+
+- Shared (template) files: `custom.scss`, `tracker.html`, `filters/`, `_extensions/`.
+- Talk-only styling → `talk.scss`, listed after `custom.scss` under `theme:`.
+- Improvements for all future talks → make them in the template repo.
+- Experiments / alternative cuts → `git switch -c short-version`.
+
+## Pull template updates into a talk
+
+```bash
 git fetch template
 git checkout template/main -- custom.scss tracker.html filters/ _extensions/
-git diff --staged      # review
 git commit -m "style: sync with template"
 ```
 
-YAML header changes: copy by hand.
+Don't update talks you've already presented; they keep the styling they had.
 
-### Talk → template (upstream an improvement made in a talk)
+## Later: format extension
 
-```bash
-# in the template repo
-git remote add talk https://github.com/paoli-lab/<talk-repo>.git   # once
-git fetch talk
-git checkout talk/main -- custom.scss          # only the files you improved
-git diff --staged
-git commit -m "style: <what changed>"
-git push
-```
-
-### Cleaner option (higher effort): custom Quarto format extension
-
-Package the shared files as a format extension, so talks update with one command
-instead of copying files.
-
-1. In the template repo, move shared files into `_extensions/lab/`:
-
-   ```
-   _extensions/lab/
-   ├── _extension.yml
-   ├── custom.scss
-   ├── tracker.html
-   ├── custom.lua
-   └── epfl-logo-new.svg
-   ```
-
-2. `_extensions/lab/_extension.yml`:
-
-   ```yaml
-   title: Lab revealjs
-   author: Laboratory of Microbiome Immunity and Ecology
-   version: 1.0.0
-   quarto-required: ">=1.4.0"
-   contributes:
-     formats:
-       revealjs:
-         theme: [default, custom.scss]
-         include-after-body: tracker.html
-         filters: [custom.lua]
-         logo: epfl-logo-new.svg
-         slide-number: true
-         show-slide-number: all
-         preview-links: auto
-         code-annotations: select
-         pdf-separate-fragments: true
-   ```
-
-3. In a talk, use it with:
-
-   ```yaml
-   format: lab-revealjs
-   ```
-
-4. Install / update in any talk repo:
-
-   ```bash
-   quarto add paoli-lab/<template-repo>      # first time
-   quarto update paoli-lab/<template-repo>   # pull new versions
-   ```
-
-Bump `version` in `_extension.yml` on each change. The fontawesome and pointer
-extensions are still added per talk (`quarto add quarto-ext/fontawesome`, `quarto add quarto-ext/pointer`).
+Move the shared files into `_extensions/lab/` with an `_extension.yml` that contributes a `revealjs` format.
+Talks then use `format: lab-revealjs` and update with `quarto update <source>`.
